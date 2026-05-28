@@ -1,0 +1,24 @@
+spring:
+  profiles:
+    active: dev  # 默认激活开发环境（本地开发时无需额外参数）
+    group:
+      dev: application-dev.yml    # 明确关联环境配置文件（Spring Boot 2.4+ 推荐）
+      pro: application-prod.yml
+server:
+  port: 9001
+
+# 微信支付配置
+wxpay:
+  apiV3Key: "202601203CC798155A435F95F3630D3D" # 你的APIv3密钥（32位，用于解密）
+  mchid: "1653302248"
+  certificateSerialNo: "7476F7881BC9B1F1FC19DAC1AF9E37D3979FEFC5" # 商户API证书序列号
+  privateKeyFilePath: "D:/demo/apiclient_key.pem" # 商户API证书私钥文件路径，本地文件路径
+  wechatPayPublicKeyId: "PUB_KEY_ID_0116533022482026012000382361000401" # 微信支付公钥ID
+  wechatPayPublicKeyFilePath: "D:/demo/pub_key.pem" # 微信支付公钥文件路径，本地文件路径
+  notifyUrl: "lnnx.upcloud.unionpay.com/wxpay/query_violation_notify" # 回调地址
+
+# 银行AI智能体配置
+bankai:
+  llm:
+    url: http://localhost:8080/api/chat  # LLM服务端地址
+    model: gpt-3.5-turbo  # LLM模型名称
